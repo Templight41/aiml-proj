@@ -59,7 +59,13 @@ def main():
 
     # Connect to ChromaDB
     try:
-        chroma_client = chromadb.HttpClient(host='localhost', port=8000)
+        import chromadb.config
+        print("Connecting to ChromaDB...")
+        chroma_client = chromadb.HttpClient(
+            host='localhost',
+            port=8000,
+        )
+        print("Connected to ChromaDB")
         collection_name = "chatbot_knowledge"
         chroma_client.get_or_create_collection(name=collection_name)
         print(f"Connected to ChromaDB collection: {collection_name}\n")
@@ -90,6 +96,11 @@ def main():
         # Check if user wants to include an image
         image_path = None
         message_content = user_input
+
+        conversation_history.append({
+            'role': 'system',
+            'content': "You are a helpful medical assistant that can answer questions and help with tasks. You are also able to use the knowledge base to answer questions."
+        })
 
         if user_input.startswith('image:'):
             parts = user_input.split(' ', 1)
